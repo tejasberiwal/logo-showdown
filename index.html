@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the Logo Showdown</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d33;--panel2:#1c2844;--ink:#f5f7ff;--muted:#9eabc8;--accent:#8b7cff;--good:#39d98a;--bad:#ff647c}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial;color:var(--ink);background:radial-gradient(ellipse at 50% -20%,#29345e 0%,#11182d 48%,#080c18 100%)}
+body{min-height:100svh;display:grid;place-items:center;padding:14px}
+button{font:inherit;cursor:pointer;border:0}
+.app{width:min(920px,100%);min-height:min(690px,calc(100svh - 28px));display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px}.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#8d7cff,#48c9ff);font-size:21px;box-shadow:0 8px 25px #5d54c955}
+.pill{background:#ffffff12;border:1px solid #ffffff1c;padding:8px 12px;border-radius:999px;color:var(--muted);font-size:13px}
+.panel{flex:1;background:linear-gradient(145deg,#19233cF2,#10182bF2);border:1px solid #ffffff18;border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:0 22px 70px #0006;display:flex;flex-direction:column;min-height:0}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 10px;letter-spacing:-1.4px}h2{font-size:24px;margin:0 0 8px}.sub{color:var(--muted);line-height:1.5;margin:0 0 22px}
+.start{margin:auto;max-width:560px;width:100%;text-align:center}.start .hero{font-size:64px;margin-bottom:14px;filter:drop-shadow(0 8px 18px #8172ff66)}
+.primary{background:linear-gradient(135deg,#8d7cff,#5d8dff);color:white;padding:13px 22px;border-radius:13px;font-weight:800;box-shadow:0 8px 24px #6257db55;transition:.18s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.secondary{background:#ffffff10;border:1px solid #ffffff20;color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:700}
+.start .primary{width:100%;font-size:16px;margin-top:8px}
+.features{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:16px}.hud .right{text-align:right}.hud strong{font-size:19px}.muted{color:var(--muted);font-size:12px}
+.track{height:7px;background:#ffffff13;border-radius:20px;overflow:hidden;margin-bottom:18px}.fill{height:100%;width:0;background:linear-gradient(90deg,#8b7cff,#44c8ff);transition:width .3s}
+.question{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:0}
+.logo-card{width:min(390px,100%);height:clamp(170px,29vh,235px);border-radius:22px;background:linear-gradient(145deg,#f8f9ff,#e6eaff);display:grid;place-items:center;margin:2px auto 18px;box-shadow:0 15px 40px #0004;position:relative;overflow:hidden}
+.logo-card:before,.logo-card:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#8b7cff12;top:-90px;left:-55px}.logo-card:after{top:auto;left:auto;right:-70px;bottom:-100px;background:#42c8ff18}
+.logo{position:relative;z-index:1;font-weight:1000;font-size:clamp(35px,7vw,64px);letter-spacing:-2px;text-align:center;max-width:90%;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:3px;margin-top:8px;font-weight:800}
+.options{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.option{min-height:82px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff1c;color:var(--ink);padding:8px 12px;text-align:center;display:grid;place-items:center;gap:4px;font-weight:750;transition:.15s}.option .logo{font-size:clamp(25px,4vw,39px);letter-spacing:-1px;max-width:100%;color:var(--logo-color,#111)!important}.option .logo small{display:none}.option .num{width:22px;height:22px;font-size:11px}
+.option:hover:not(:disabled){background:#ffffff18;border-color:#9c90ff;transform:translateY(-1px)}
+.option .num{width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:8px;background:#ffffff12;color:#b9b1ff;font-size:12px}
+.option.correct{border-color:var(--good);background:#39d98a1c}.option.wrong{border-color:var(--bad);background:#ff647c1c}.option:disabled{cursor:default}.option .logo-card{display:none}
+.feedback{min-height:28px;text-align:center;padding:8px 0 0;font-weight:800}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool{padding:9px 12px;border-radius:11px;background:#ffffff0c;border:1px solid #ffffff19;color:var(--muted);font-weight:700;font-size:13px}.tool:hover{color:white;background:#ffffff17}
+.timer{height:7px;background:#ffffff13;border-radius:20px;overflow:hidden;margin:0 0 12px}.timer>div{height:100%;width:100%;background:#44c8ff;transition:width 1s linear}
+.result{margin:auto;text-align:center;width:min(520px,100%)}.score-big{font-size:clamp(48px,10vw,78px);font-weight:1000;letter-spacing:-3px;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}.stat{padding:14px 8px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff12}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:540px){body{padding:8px}.app{min-height:calc(100svh - 16px);gap:9px}.panel{border-radius:19px;padding:15px}.top{font-size:13px}.brand-mark{width:32px;height:32px}.hud{margin-bottom:10px}.logo-card{height:clamp(145px,24vh,190px);margin-bottom:13px}.options{gap:8px}.option{min-height:72px;padding:7px}.option .num{width:21px;height:21px}.controls{margin-top:8px}.tool{padding:8px 10px}.sub{margin-bottom:16px}}
+@media(max-height:650px){.app{min-height:calc(100svh - 16px);gap:8px}.panel{padding:14px}.logo-card{height:clamp(125px,25vh,175px);margin-bottom:10px}.hud{margin-bottom:8px}.track{margin-bottom:10px}.option{min-height:47px}.feedback{padding-top:3px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand"><div class="brand-mark">✦</div><span>LOGO SHOWDOWN</span></div><div class="pill">⚡ 5 seconds · 3 levels</div></header>
+  <main class="panel" id="panel"></main>
+  <footer class="top"><span class="muted">A quick brand-recognition challenge</span><span class="muted">Press 1–4 to answer</span></footer>
+</div>
+<script>
+const logos=[
+ {name:"Apple",word:"Apple",sub:"THINK DIFFERENT",color:"#111",style:"apple"},
+ {name:"Nike",word:"NIKE",sub:"JUST DO IT",color:"#111",style:"italic"},
+ {name:"Adidas",word:"adidas",sub:"",color:"#111"},
+ {name:"McDonald's",word:"M",sub:"i'm lovin' it",color:"#e5a900",style:"arches"},
+ {name:"Pepsi",word:"◉",sub:"pepsi",color:"#1768d5",style:"pepsi"},
+ {name:"Mastercard",word:"● ●",sub:"mastercard",color:"#e94b35",style:"master"},
+ {name:"Google",word:"Google",sub:"",color:"#4285f4",style:"google"},
+ {name:"Amazon",word:"amazon",sub:"",color:"#111",style:"amazon"},
+ {name:"Coca-Cola",word:"Coca-Cola",sub:"",color:"#d71920",style:"script"},
+ {name:"Facebook",word:"f",sub:"facebook",color:"#1877f2"},
+ {name:"Instagram",word:"◎",sub:"instagram",color:"#c13584",style:"insta"},
+ {name:"YouTube",word:"▶",sub:"YouTube",color:"#ed1c24",style:"youtube"},
+ {name:"Netflix",word:"N",sub:"NETFLIX",color:"#e50914"},
+ {name:"Spotify",word:"◉",sub:"Spotify",color:"#1db954",style:"spotify"},
+ {name:"X",word:"𝕏",sub:"",color:"#111"},
+ {name:"Microsoft",word:"▦",sub:"Microsoft",color:"#f25022",style:"microsoft"},
+ {name:"LEGO",word:"LEGO",sub:"",color:"#e3000b",style:"lego"},
+ {name:"Puma",word:"PUMA",sub:"",color:"#111",style:"italic"},
+ {name:"Shell",word:"☀",sub:"SHELL",color:"#e6b31e",style:"shell"},
+ {name:"Starbucks",word:"★",sub:"STARBUCKS",color:"#00704a"},
+ {name:"BMW",word:"BMW",sub:"",color:"#1766aa"},
+ {name:"Mercedes-Benz",word:"✳",sub:"",color:"#333"},
+ {name:"Toyota",word:"TOYOTA",sub:"",color:"#d71920"},
+ {name:"Lays",word:"Lay's",sub:"",color:"#d71920",style:"lays"},
+ {name:"Pringles",word:"P",sub:"PRINGLES",color:"#d71920"},
+ {name:"Adobe",word:"A",sub:"Adobe",color:"#ed1c24"}
+];
+const panel=document.getElementById("panel");
+let deck=[],round=0,score=0,streak=0,bestStreak=0,correct=0,answered=false,time=5,tick=null,points=0,hints=0;
+const levels=[{name:"Beginner",rounds:5,desc:"Warm up with 5 logos",icon:"🌱"},{name:"Pro",rounds:10,desc:"10 logos. Stay sharp",icon:"⚡"},{name:"Expert",rounds:15,desc:"15 logos. No room for mistakes",icon:"🔥"}];
+let currentLevel=levels[0];
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function logoMarkup(l){
+ let word=l.word,style=l.style||"";
+ if(style==="google") word='<span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span>';
+ if(style==="arches") word='<span style="font-size:1.45em;letter-spacing:-.12em">∩∩</span>';
+ if(style==="master") word='<span style="color:#eb001b">●</span><span style="color:#f79e1b;margin-left:-.35em">●</span>';
+ if(style==="microsoft") word='<span style="color:#f25022">▦</span>';
+ if(style==="pepsi") word='<span style="display:inline-grid;place-items:center;width:1.1em;height:1.1em;border-radius:50%;background:linear-gradient(#e32937 0 44%,white 44% 57%,#1768d5 57%);color:transparent">●</span>';
+ if(style==="youtube") word='<span style="display:inline-grid;place-items:center;background:#ed1c24;color:white;border-radius:.22em;padding:.06em .16em;font-size:.75em">▶</span>';
+ if(style==="spotify") word='<span style="display:inline-grid;place-items:center;border-radius:50%;background:#1db954;color:#111;width:1.05em;height:1.05em">≋</span>';
+ return `<div class="logo" style="--logo-color:${l.color};color:${l.color};${style==="italic"||style==="script"?"font-style:italic;":""}${style==="lego"?"text-shadow:2px 2px #ffcc00,-2px -2px #ffcc00,2px -2px #ffcc00,-2px 2px #ffcc00;":""}">${word}</div>`;
+}
+function start(level=currentLevel){currentLevel=level;deck=shuffle(logos).slice(0,currentLevel.rounds);round=0;score=0;streak=0;bestStreak=0;correct=0;hints=0;showRound()}
+function showRound(){
+ clearInterval(tick);answered=false;time=5;
+ const item=deck[round],opts=shuffle([item,...shuffle(logos.filter(x=>x.name!==item.name)).slice(0,3)]);
+ window.currentAnswer=item.name;window.currentOptions=opts;
+ panel.innerHTML=`<div class="hud"><div><div class="muted">SCORE</div><strong>${score.toLocaleString()}</strong></div><div style="text-align:center"><div class="muted">${currentLevel.name.toUpperCase()} · ROUND</div><strong>${round+1}<span style="color:var(--muted)"> / ${currentLevel.rounds}</span></strong></div><div class="right"><div class="muted">STREAK</div><strong>🔥 ${streak}</strong></div></div>
+ <div class="track"><div class="fill" style="width:${round/currentLevel.rounds*100}%"></div></div>
+ <div class="timer"><div id="timerbar"></div></div>
+ <section class="question"><div class="muted" style="margin-bottom:9px">WHICH BRAND DOES THIS LOGO BELONG TO?</div><div class="logo-card">${logoMarkup(item)}</div>
+ <div class="options">${opts.map((o,i)=>`<button class="option" data-i="${i}" aria-label="Logo choice ${i+1}"><span class="num">${i+1}</span>${logoMarkup(o)}</button>`).join("")}</div>
+ <div class="feedback" id="feedback">Choose your answer</div></section>
+ <div class="controls"><div class="tools"><button class="tool" id="hint">💡 Hint</button><button class="tool" id="sound">🔊 Sound on</button></div><button class="secondary" id="skip">Skip →</button></div>`;
+ panel.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>answer(Number(b.dataset.i))));
+ document.getElementById("hint").onclick=useHint;document.getElementById("skip").onclick=()=>finishQuestion(false,true);
+ document.getElementById("sound").onclick=toggleSound;
+ tick=setInterval(()=>{if(answered)return;time--;const bar=document.getElementById("timerbar");if(bar){bar.style.width=(time/5*100)+"%";bar.style.background=time<=5?"var(--bad)":"#44c8ff"}if(time<=0)finishQuestion(false,false)},1000);
+}
+let soundOn=true;
+function beep(freq=660){if(!soundOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=.06;o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close()}catch(e){}}
+function toggleSound(){soundOn=!soundOn;document.getElementById("sound").textContent=soundOn?"🔊 Sound on":"🔇 Sound off"}
+function useHint(){if(answered)return;const btn=document.getElementById("hint");if(btn.disabled)return;btn.disabled=true;hints++;const wrong=[...panel.querySelectorAll(".option")].filter(b=>b.textContent.trim().slice(1).trim()!==window.currentAnswer);shuffle(wrong).slice(0,2).forEach(b=>{b.disabled=true;b.style.opacity=".28"});btn.textContent="💡 Hint used"}
+function answer(i){if(answered)return;const picked=window.currentOptions[i].name;finishQuestion(picked===window.currentAnswer,false,i)}
+function finishQuestion(isCorrect,skipped,chosenIndex){
+ if(answered)return;answered=true;clearInterval(tick);
+ const buttons=[...panel.querySelectorAll(".option")];buttons.forEach((b,i)=>{b.disabled=true;if(window.currentOptions[i].name===window.currentAnswer)b.classList.add("correct");else if(i===chosenIndex)b.classList.add("wrong")});
+ const fb=document.getElementById("feedback");
+ if(isCorrect){correct++;streak++;bestStreak=Math.max(bestStreak,streak);const earned=100+Math.round(time/5*50)+Math.min(streak*10,100);score+=earned;fb.textContent=`Correct! +${earned} points`;fb.className="feedback good";beep(880)}
+ else{streak=0;fb.textContent=skipped?"Skipped — correct logo highlighted":"Not quite — try the next logo!";fb.className="feedback bad";beep(220)}
+ const next=document.getElementById("skip");next.textContent=round===currentLevel.rounds-1?"See results →":"Next round →";next.onclick=()=>{round++;if(round>=currentLevel.rounds)showResults();else showRound()};
+ document.getElementById("hint").disabled=true;
+}
+function showResults(){
+ clearInterval(tick);const pct=Math.round(correct/currentLevel.rounds*100);const title=pct===100?"Perfect run! 🏆":pct>=70?"Great job! 🔥":pct>=40?"Nice effort! ✨":"Keep practising! 💪";
+ const old=Number(localStorage.getItem("logoShowdownBest")||0);const newBest=score>old;if(newBest)localStorage.setItem("logoShowdownBest",score);
+ panel.innerHTML=`<div class="result"><div style="font-size:54px">${pct===100?"🏆":pct>=70?"🎉":"🎮"}</div><h1>${title}</h1><p class="sub">You completed ${currentLevel.name} level · ${currentLevel.rounds} rounds.</p><div class="muted">YOUR FINAL SCORE</div><div class="score-big">${score.toLocaleString()}</div>${newBest?'<div class="pill" style="display:inline-block;color:#ffd76b">✦ NEW PERSONAL BEST</div>':""}
+ <div class="stats"><div class="stat"><strong>${correct}/${currentLevel.rounds}</strong><span>CORRECT</span></div><div class="stat"><strong>${pct}%</strong><span>ACCURACY</span></div><div class="stat"><strong>${bestStreak}</strong><span>BEST STREAK</span></div></div>
+ <p class="muted">Personal best: ${Math.max(old,score).toLocaleString()} points</p><div class="actions"><button class="primary" id="again">Play again</button><button class="secondary" id="review">Review answers</button></div></div>`;
+ document.getElementById("again").onclick=()=>start(currentLevel);document.getElementById("review").onclick=()=>{panel.innerHTML=`<h2>Round recap</h2><p class="sub">Here are the logos from your game.</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto">${deck.map((l,i)=>`<div class="option" style="cursor:default"><span class="num">${i+1}</span>${logoMarkup(l)}</div>`).join("")}</div><div class="actions" style="margin-top:18px"><button class="primary" onclick="start(currentLevel)">Play again</button></div>`}
+}
+function showStart(){const best=Number(localStorage.getItem("logoShowdownBest")||0);panel.innerHTML=`<div class="start"><div class="hero">✦</div><div class="pill" style="display:inline-block;margin-bottom:16px">THE ULTIMATE BRAND CHALLENGE</div><h1>Guess the<br><span style="background:linear-gradient(90deg,#b3a8ff,#5ed7ff);background-clip:text;color:transparent">Logo Showdown</span></h1><p class="sub">Identify the logo before the 5-second timer runs out. Choose your level to begin.</p><div class="features"><span class="pill">⏱️ 5 seconds per round</span><span class="pill">🎯 4 logo choices</span><span class="pill">💡 Hints included</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0">${levels.map((l,i)=>`<button class="secondary level-choice" data-level="${i}" style="padding:14px 7px;min-height:108px;border-color:${currentLevel===l?'#9c90ff':'#ffffff20'};background:${currentLevel===l?'#8b7cff25':'#ffffff10'}"><div style="font-size:25px">${l.icon}</div><strong style="display:block;margin:5px 0">${l.name}</strong><span class="muted">${l.rounds} rounds</span></button>`).join("")}</div><p class="muted" id="level-desc">${currentLevel.desc}</p><button class="primary" id="play">Start ${currentLevel.name}&nbsp; →</button>${best?`<p class="muted" style="margin-top:18px">🏅 Personal best: ${best.toLocaleString()} points</p>`:""}</div>`;panel.querySelectorAll(".level-choice").forEach(b=>b.onclick=()=>{currentLevel=levels[Number(b.dataset.level)];showStart()});document.getElementById("play").onclick=()=>start(currentLevel)}
+document.addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="4"&&!answered&&window.currentOptions)answer(Number(e.key)-1);if((e.key==="Enter"||e.key===" ")&&answered){e.preventDefault();const b=document.getElementById("skip");if(b)b.click()}});
+showStart();
+</script>
+</body></html>
